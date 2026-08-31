@@ -118,10 +118,17 @@
     position:absolute; inset:0; z-index:0; overflow:hidden;
     background: radial-gradient(ellipse at 50% 15%, #0a0c2e 0%, #04061c 55%, #02030b 100%);
   }
-  .stars-static{ position:absolute; inset:0; }
-  #globe-canvas{ position:absolute; inset:0; width:100%; height:100%; z-index:1; display:block; }
+  .stars-static{ position:absolute; inset:0; z-index:0; }
+  .hero-video{
+    position:absolute; inset:0; width:100%; height:100%; z-index:1;
+    object-fit:cover; opacity:0.5;
+  }
+  .hero-video-overlay{
+    position:absolute; inset:0; z-index:2;
+    background: radial-gradient(ellipse at 50% 15%, rgba(10,12,46,0.25) 0%, rgba(4,6,28,0.65) 55%, rgba(2,3,11,0.88) 100%);
+  }
   .astro-wrap{
-    position:absolute; top:8%; right:6%; width:170px; perspective:900px; z-index:2;
+    position:absolute; top:8%; right:6%; width:170px; perspective:900px; z-index:3;
     animation: bob 6s ease-in-out infinite;
   }
   .astro-inner{
@@ -255,7 +262,10 @@
       </g>
     </svg>
 
-    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <video class="hero-video" id="hero-video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="https://v.ftcdn.net/16/00/37/73/240_F_1600377366_R3gaoGsk2pFhUIV16nu8pqu60L76ga44_ST.mp4" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
 
     <div class="astro-wrap">
       <div class="astro-inner">
@@ -459,7 +469,6 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -509,94 +518,16 @@
     });
   }
 
-  /* ---------- 3D globe / network hero animation ---------- */
-  if(reduceMotion || typeof THREE === 'undefined') return;
-
-  var container = document.querySelector('.hero-bg');
-  var canvas = document.getElementById('globe-canvas');
-  if(!container || !canvas) return;
-
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha:true, antialias:true });
-  } catch(err){ return; }
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.set(0, 0.4, 7.6);
-
-  function resize(){
-    var w = container.clientWidth, h = container.clientHeight;
-    if(w === 0 || h === 0) return;
-    renderer.setSize(w, h, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+  /* ---------- Hero video background ---------- */
+  var heroVideo = document.getElementById('hero-video');
+  if(heroVideo){
+    if(reduceMotion){
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else {
+      heroVideo.play().catch(function(){ /* autoplay blocked; poster/gradient still shows */ });
+    }
   }
-  window.addEventListener('resize', resize);
-
-  /* wireframe globe */
-  var globeGeo = new THREE.IcosahedronGeometry(2.35, 3);
-  var wireGeo = new THREE.WireframeGeometry(globeGeo);
-  var globe = new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: 0x5b6dff, transparent:true, opacity:0.32 }));
-  scene.add(globe);
-
-  /* network nodes distributed evenly on the sphere */
-  var nodeCount = 110;
-  var positions = new Float32Array(nodeCount * 3);
-  for(var i=0; i<nodeCount; i++){
-    var phi = Math.acos(-1 + (2*i)/nodeCount);
-    var theta = Math.sqrt(nodeCount * Math.PI) * phi;
-    var r = 2.38;
-    positions[i*3]   = r * Math.cos(theta) * Math.sin(phi);
-    positions[i*3+1] = r * Math.sin(theta) * Math.sin(phi);
-    positions[i*3+2] = r * Math.cos(phi);
-  }
-  var nodeGeo = new THREE.BufferGeometry();
-  nodeGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  var nodeMat = new THREE.PointsMaterial({ color: 0x7fe3ff, size: 0.05, transparent:true, opacity:0.9 });
-  var nodes = new THREE.Points(nodeGeo, nodeMat);
-  scene.add(nodes);
-
-  /* deep starfield for parallax depth */
-  var starCount = 500;
-  var starPos = new Float32Array(starCount * 3);
-  for(var s=0; s<starCount; s++){
-    starPos[s*3]   = (Math.random() - 0.5) * 42;
-    starPos[s*3+1] = (Math.random() - 0.5) * 42;
-    starPos[s*3+2] = (Math.random() - 0.5) * 42 - 6;
-  }
-  var starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-  var starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.018, transparent:true, opacity:0.55 });
-  var stars = new THREE.Points(starGeo, starMat);
-  scene.add(stars);
-
-  var mouseX = 0, mouseY = 0;
-  window.addEventListener('mousemove', function(e){
-    mouseX = (e.clientX / window.innerWidth) - 0.5;
-    mouseY = (e.clientY / window.innerHeight) - 0.5;
-  });
-
-  resize();
-
-  var clock = new THREE.Clock();
-  function animate(){
-    var dt = Math.min(clock.getDelta(), 0.05);
-    globe.rotation.y += dt * 0.16;
-    globe.rotation.x = 0.15;
-    nodes.rotation.y = globe.rotation.y;
-    nodes.rotation.x = globe.rotation.x;
-    stars.rotation.y += dt * 0.01;
-
-    camera.position.x += (mouseX * 1.1 - camera.position.x) * 0.02;
-    camera.position.y += (0.4 - mouseY * 0.7 - camera.position.y) * 0.02;
-    camera.lookAt(0, 0, 0);
-
-    renderer.render(scene, camera);
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
 })();
 </script>
 
