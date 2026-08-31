@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firaol Girma Degefa — Cloud &amp; Identity Operations</title>
+<meta name="description" content="MSc Computer Science graduate specializing in identity &amp; access management, cloud administration on Azure/AWS, and Linux/networking fundamentals.">
+<meta property="og:title" content="Firaol Girma Degefa — Cloud &amp; Identity Operations">
+<meta property="og:description" content="MSc Computer Science graduate specializing in IAM, Azure/AWS administration, and networking fundamentals.">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%239281f7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- Colors ---- */
+    --void:#000000;
+    --graphite:#292d30;
+    --white:#ffffff;
+    --bone:#f0f0f0;
+    --ash:#a1a4a5;
+    --smoke:#abafb4;
+    --iron:#6e727a;
+    --charcoal:#464a4d;
+    --iris:#9281f7;
+    --iris-gradient:linear-gradient(135deg, #9281f7 0%, #9a54dc 100%);
+    --iris-glow:#baa7ff;
+    --signal-blue:#3b9eff;
+    --sky-blue:#70b8ff;
+    --pulse-green:#3ad389;
+    --alarm-red:#ff9592;
+    --amber:#ffca16;
+    --surface-lift:#0b0e14;
+
+    /* ---- Type ---- */
+    --font-display:'Playfair Display', 'GT Sectra', 'Tiempos Headline', Georgia, serif;
+    --font-heading:'Inter Tight', 'Inter Display', ui-sans-serif, system-ui, sans-serif;
+    --font-body:'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono:'JetBrains Mono', 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* ---- Spacing ---- */
+    --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-20:20px; --sp-24:24px;
+    --sp-32:32px; --sp-40:40px; --sp-48:48px; --sp-64:64px; --sp-80:80px; --sp-96:96px;
+
+    /* ---- Radius ---- */
+    --r-control:6px;
+    --r-card:16px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; color-scheme:dark; }
+  body{
+    background:var(--void); color:var(--bone);
+    font-family:var(--font-body); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--iris); color:#000; }
+  a{ color:inherit; text-decoration:none; }
+  :focus-visible{ outline:1px solid var(--iris-glow); outline-offset:3px; }
+
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 32px; }
+  @media (max-width:760px){ .wrap{ padding:0 20px; } }
+
+  section{ padding:var(--sp-96) 0; border-top:1px solid var(--graphite); scroll-margin-top:88px; }
+  section:first-of-type{ border-top:none; }
+  @media (max-width:760px){ section{ padding:var(--sp-64) 0; } }
+
+  /* ---------------- EYEBROW / MONO LABELS ---------------- */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ash); margin-bottom:14px;
+  }
+  .eyebrow::before{ content:'//'; color:var(--iron); }
+
+  /* ---------------- NAV ---------------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:60;
+    background:transparent; border-bottom:1px solid transparent;
+    transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+  }
+  nav.scrolled{ background:rgba(0,0,0,0.85); backdrop-filter:blur(16px); border-bottom-color:var(--graphite); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1200px; margin:0 auto; }
+  .logo{ font-family:var(--font-mono); font-weight:500; font-size:14px; letter-spacing:0.02em; color:var(--white); transition:opacity .15s ease-out; }
+  .logo:hover{ opacity:0.75; }
+  .logo .dot{ color:var(--iris); }
+  .navlinks{ display:flex; gap:28px; list-style:none; }
+  .navlinks a{ font-family:var(--font-body); font-size:14px; font-weight:400; color:var(--bone); transition:color .15s ease-out; }
+  .navlinks a:hover{ color:var(--white); }
+  .nav-actions{ display:flex; align-items:center; gap:10px; }
+
+  /* ---------------- BUTTONS ---------------- */
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:8px;
+    background:transparent; border:1px solid var(--graphite); color:var(--white);
+    border-radius:var(--r-control); padding:12px 16px; font-family:var(--font-body);
+    font-size:14px; font-weight:500; cursor:pointer;
+    transition: border-color .15s ease-out;
+  }
+  .btn-ghost:hover{ border-color:var(--white); }
+  .btn-ghost.small{ padding:8px 14px; font-size:13px; }
+
+  /* ---------------- TYPE ---------------- */
+  h1,h2,h3{ color:var(--white); font-weight:500; }
+  h2{
+    font-family:var(--font-heading); font-weight:600;
+    font-size:clamp(28px, 4.4vw, 56px); line-height:1.15; letter-spacing:-0.03em;
+    text-wrap:balance;
+  }
+  h3{ font-family:var(--font-heading); font-weight:600; font-size:20px; letter-spacing:-0.01em; }
+  .lede{ font-size:18px; color:var(--ash); max-width:520px; line-height:1.55; }
+  .body-text{ color:var(--bone); font-size:16px; line-height:1.65; max-width:680px; }
+  .body-text.muted{ color:var(--ash); }
+  .section-head{ margin-bottom:40px; max-width:640px; }
+
+  /* ---------------- SCROLL REVEAL ---------------- */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease-out, transform .6s ease-out; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* ---------------- HERO ---------------- */
+  .hero{ position:relative; padding-top:calc(96px + 64px); padding-bottom:96px; overflow:hidden; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center; min-height:60vh;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .hero-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--graphite); border-radius:9999px; padding:6px 14px 6px 6px;
+    font-family:var(--font-body); font-size:13px; color:var(--bone); margin-bottom:28px;
+    transition:border-color .15s ease-out;
+  }
+  .hero-pill:hover{ border-color:var(--iron); }
+  .hero-pill .pill-mark{
+    width:20px; height:20px; border-radius:50%; background:var(--iris-gradient);
+    display:inline-flex; align-items:center; justify-content:center; font-size:10px; color:#fff;
+  }
+  .hero h1{
+    font-family:var(--font-display); font-weight:400;
+    font-size:clamp(44px, 7.4vw, 92px); line-height:0.98; letter-spacing:-0.01em;
+    text-wrap:balance; margin-bottom:28px;
+  }
+  .hero-quote{ font-size:19px; color:var(--bone); max-width:520px; margin-bottom:20px; line-height:1.5; }
+  .hero-quote .accent{ color:var(--iris-glow); }
+  .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+
+  /* Hero load-in: staggered fade + slide, distinct from the scroll reveal below */
+  .hero-copy > *{ opacity:0; transform:translateY(16px); animation:hero-in .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero-copy > .hero-pill{ animation-delay:.05s; }
+  .hero-copy > h1{ animation-delay:.15s; }
+  .hero-copy > .hero-quote{ animation-delay:.3s; }
+  .hero-copy > .lede{ animation-delay:.4s; }
+  .hero-copy > .hero-cta{ animation-delay:.5s; }
+  @keyframes hero-in{ to{ opacity:1; transform:translateY(0); } }
+  @media (prefers-reduced-motion: reduce){ .hero-copy > *{ opacity:1; transform:none; animation:none; } }
+
+  .cube-stage{
+    position:relative; width:100%; aspect-ratio:1/1; max-width:420px; margin:0 auto; will-change:transform;
+    opacity:0; transition:opacity .8s cubic-bezier(.2,.7,.2,1) .2s;
+  }
+  .cube-stage.in-view{ opacity:1; }
+  @media (prefers-reduced-motion: reduce){ .cube-stage{ opacity:1; transition:none; } }
+  #cube-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .cube-fallback{
+    position:absolute; inset:12%; border:1px solid var(--graphite); border-radius:12px;
+    background:linear-gradient(180deg, #1b1b1b 0%, #030303 100%);
+  }
+
+  /* ---------------- SECTION CARDS / GRID ---------------- */
+  .grid-3{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+  .card{
+    background:var(--void); border:1px solid var(--graphite); border-radius:var(--r-card); padding:32px;
+    transition:border-color .15s ease-out;
+  }
+  .card:hover{ border-color:var(--iron); }
+  .icon-box{
+    width:40px; height:40px; border-radius:12px; background:var(--iris-gradient);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    box-shadow:rgba(176,199,217,0.145) 0px 0px 0px 1px;
+  }
+  .icon-box svg{ width:20px; height:20px; stroke:#fff; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .card h3{ margin-bottom:10px; }
+  .card p{ color:var(--ash); font-size:14px; line-height:1.65; }
+
+  /* ---------------- CODE / TERMINAL WINDOW (Experience) ---------------- */
+  .terminal{ border:1px solid var(--graphite); border-radius:var(--r-card); overflow:hidden; background:var(--void); }
+  .terminal-bar{ display:flex; align-items:center; gap:8px; padding:14px 18px; border-bottom:1px solid var(--graphite); }
+  .traffic{ width:9px; height:9px; border-radius:50%; }
+  .terminal-path{ margin-left:8px; font-family:var(--font-mono); font-size:12px; color:var(--iron); }
+  .terminal-body{
+    padding:24px; font-family:var(--font-mono); font-size:13.5px; line-height:1.9;
+    background:linear-gradient(180deg, #0b0b0b 0%, #000000 100%);
+  }
+  .terminal-role{ font-size:16px; font-family:var(--font-body); font-weight:600; color:var(--white); margin-bottom:2px; }
+  .terminal-meta{ color:var(--ash); font-size:13px; font-family:var(--font-body); margin-bottom:18px; }
+  .terminal-meta .em{ color:var(--iris); }
+  .term-line{ display:flex; gap:10px; color:var(--bone); margin-bottom:4px; }
+  .term-line .k{ color:var(--iron); flex:0 0 auto; }
+  .term-line .v{ color:var(--bone); }
+
+  /* ---------------- EDUCATION ---------------- */
+  .grid-2{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:20px; align-items:start; }
+  .edu-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+  .tag{
+    display:inline-flex; align-items:center; gap:6px; border-radius:9999px; padding:5px 12px;
+    font-family:var(--font-mono); font-size:11.5px; border:1px solid var(--graphite); color:var(--ash); white-space:nowrap;
+  }
+  .tag .dot{ width:6px; height:6px; border-radius:50%; }
+  .card ul{ padding-left:18px; }
+  .card li{ color:var(--ash); font-size:14px; margin-bottom:10px; line-height:1.65; }
+  .card li::marker{ color:var(--iris); }
+
+  /* ---------------- CERTIFICATIONS ---------------- */
+  .cert-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .cert-title{ font-family:var(--font-heading); font-size:16px; font-weight:600; color:var(--white); flex:1; }
+  .cert-issuer{ font-family:var(--font-mono); font-size:12px; color:var(--ash); }
+  .status-row{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .status-dot{ width:6px; height:6px; border-radius:50%; flex:0 0 auto; }
+  .status-label{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; }
+  .cert-skills{ display:flex; flex-wrap:wrap; gap:8px 10px; }
+  .skill-badge{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--iris); padding:0;
+    border-bottom:1px solid transparent; transition:border-color .15s ease-out;
+  }
+  .skill-badge:hover{ border-color:var(--iris); }
+  .award-note{ font-size:13px; color:var(--ash); }
+
+  .trust-bar{ padding:64px 0; }
+  .trust-bar-inner{ display:flex; justify-content:center; align-items:center; gap:64px; flex-wrap:wrap; }
+  .trust-bar span{
+    font-family:var(--font-heading); font-weight:600; font-size:18px; letter-spacing:-0.01em;
+    color:var(--iron); transition:color .15s ease-out;
+  }
+  .trust-bar span:hover{ color:var(--ash); }
+
+  /* ---------------- FOOTER ---------------- */
+  footer{ padding:48px 0; }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .footer-contact{ display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--font-mono); font-size:13px; color:var(--ash); }
+  .footer-contact .email{ color:var(--iris); }
+  .footer-links{ display:flex; gap:20px; font-size:14px; color:var(--ash); }
+  .footer-links a, .footer-links button{
+    transition:color .15s ease-out; background:none; border:none; padding:0;
+    font-family:var(--font-body); font-size:14px; color:var(--ash); cursor:pointer;
+  }
+  .footer-links a:hover, .footer-links button:hover{ color:var(--white); }
+
+  @media (max-width:760px){ .navlinks{ display:none; } }
+</style>
+</head>
+<body>
+
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a class="logo" href="#">FIRAOL<span class="dot">.</span>DEGEFA</a>
+    <ul class="navlinks">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certs</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn-ghost small" href="https://www.linkedin.com/in/firaol-degefa-979baa258/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn-ghost small" href="mailto:firaoldegefa01@gmail.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="hero-pill" href="#experience"><span class="pill-mark">◆</span> Identity &amp; Cloud Operations</a>
+      <h1>Firaol&nbsp;Girma<br>Degefa</h1>
+      <p class="hero-quote">Nobody is smart — except the delusional one who tells himself: <span class="accent">no matter the cost, I will make it.</span></p>
+      <p class="lede">MSc Computer Science graduate (5/5) working across IAM fundamentals, cloud administration on Azure/AWS, and Linux/networking basics — grounded in real IT support experience.</p>
+      <div class="hero-cta">
+        <a class="btn-ghost" href="mailto:firaoldegefa01@gmail.com">Email me</a>
+        <a class="btn-ghost" href="tel:+48780787483">+48 780 787 483</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/firaol-degefa-979baa258/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="cube-stage" id="cube-stage">
+      <div class="cube-fallback" aria-hidden="true"></div>
+      <canvas id="cube-canvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="summary" class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">profile</div>
+      <h2>Summary</h2>
+    </div>
+    <p class="body-text muted reveal">Computer Science graduate (MSc, final grade 5/5) with a Bachelor's in Electromechanical Engineering, Microsoft-certified in Azure Fundamentals (AZ-900) and Security, Compliance &amp; Identity Fundamentals (SC-900), Cisco-certified in Networking Basics and Introduction to Cybersecurity, and over 1 year of hands-on IT and technical support experience at Concentrix. Solid understanding of networking fundamentals and Linux administration basics, combined with a university project creating and managing user accounts across AWS IAM, Microsoft Azure Active Directory, and Microsoft 365. Comfortable using PowerShell and Bash for basic scripting and automation. Proactive, structured, and self-driven, with a genuine motivation to grow into cloud, identity, and security operations roles.</p>
+  </section>
+
+  <section id="skills" class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">capabilities</div>
+      <h2>Core skills</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.1"/><path d="M10.2 12.8 19 4M14.6 8.4l2 2M17.6 5.4l2 2"/></svg></div>
+        <h3>Identity &amp; Access</h3>
+        <p>User lifecycle management, access provisioning/de-provisioning, permissions across AWS IAM, Azure AD, and Microsoft 365</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 9a12 12 0 0 1 16 0M6.5 12.8a8.4 8.4 0 0 1 11 0M9.2 16.6a4.6 4.6 0 0 1 5.6 0"/><circle cx="12" cy="19.5" r="0.9" fill="#fff" stroke="none"/></svg></div>
+        <h3>Networking</h3>
+        <p>TCP/IP, DNS, HTTP/HTTPS, ports and protocols — foundational understanding of Internet architecture</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5 10.2 12 7 14.5M12.5 14.5h4.5"/></svg></div>
+        <h3>Linux &amp; Windows</h3>
+        <p>Processes, permissions, logs, and basic troubleshooting on Linux; account/access administration on Windows</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M7.5 18a4.3 4.3 0 0 1-.7-8.55A5.4 5.4 0 0 1 16.9 8.2 4.7 4.7 0 0 1 18.3 18h-10.8Z"/></svg></div>
+        <h3>Cloud</h3>
+        <p>Hands-on project deploying and configuring VMs and user accounts on Microsoft Azure and AWS</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M9 8 4 12l5 4M15 8l5 4-5 4"/></svg></div>
+        <h3>Scripting</h3>
+        <p>PowerShell and Bash for task automation; developing toward Python, Git, Docker, Terraform, CI/CD</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4.5 13.5v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.2" y="13.5" width="4" height="6" rx="1.4"/><rect x="16.8" y="13.5" width="4" height="6" rx="1.4"/><path d="M19.5 19.5v.8a2.7 2.7 0 0 1-2.7 2.7h-2.3"/></svg></div>
+        <h3>Service Operations</h3>
+        <p>Ticketing-based support, SLA-driven triage, structured troubleshooting, clear documentation</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">track record</div>
+      <h2>Experience</h2>
+    </div>
+    <div class="terminal reveal">
+      <div class="terminal-bar">
+        <span class="traffic" style="background:#ff5f57;"></span>
+        <span class="traffic" style="background:#febc2e;"></span>
+        <span class="traffic" style="background:#28c840;"></span>
+        <span class="terminal-path">~/experience/concentrix.log</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-role">IT &amp; Customer Support Specialist — Concentrix</div>
+        <div class="terminal-meta">Katowice, Poland <span class="em">·</span> 2023 — 2024</div>
+        <div class="term-line"><span class="k">$</span><span class="v">Administered and troubleshot user accounts, access rights, and permissions across internal systems, resolving login, authentication, and basic configuration issues</span></div>
+        <div class="term-line"><span class="k">$</span><span class="v">Followed structured troubleshooting steps to diagnose account and access-related problems, escalating complex issues to senior staff when needed</span></div>
+        <div class="term-line"><span class="k">$</span><span class="v">Investigated recurring account and access issues independently, identifying practical solutions</span></div>
+        <div class="term-line"><span class="k">$</span><span class="v">Maintained accurate documentation of issues, resolutions, and configuration changes</span></div>
+        <div class="term-line"><span class="k">$</span><span class="v">Took ownership of assigned tickets end-to-end, meeting SLA targets in a fast-paced environment</span></div>
+        <div class="term-line"><span class="k">$</span><span class="v">Communicated clearly and professionally in English with international end users and internal teams</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">academic background</div>
+      <h2>Education</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="edu-head">
+          <h3>MSc, Computer Science — Silesian University of Technology, Gliwice, Poland</h3>
+          <span class="tag"><span class="dot" style="background:var(--pulse-green);"></span>Final grade 5/5</span>
+        </div>
+        <ul>
+          <li>Relevant coursework: Computer Networks (TCP/IP, DNS, HTTP/S, routing), Operating Systems (Windows/Linux administration), Cloud Computing Concepts, Information Security Fundamentals, Database Systems</li>
+          <li>Multi-cloud identity &amp; administration project: created and configured user accounts across AWS IAM, Microsoft Azure Active Directory, and Microsoft 365 Admin Center, then diagnosed and resolved access, permission, licensing, and configuration issues across all three platforms</li>
+          <li>Deployed and configured virtual machines on Microsoft Azure and AWS, including basic networking and resource management</li>
+          <li>Academic labs involving Linux system administration and PowerShell/Bash scripting</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="edu-head"><h3>BSc, Electromechanical Engineering</h3></div>
+        <ul><li>Built a strong analytical, structured, systems-thinking foundation, later applied to IT troubleshooting</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">verified</div>
+      <h2>Certifications</h2>
+    </div>
+
+    <div class="grid-2">
+    <div class="card reveal">
+      <div class="cert-head"><span class="cert-title">Networking Basics</span><span class="cert-issuer">Cisco Networking Academy</span></div>
+      <div class="status-row"><span class="status-dot" style="background:var(--pulse-green);"></span><span class="status-label" style="color:var(--pulse-green);">Skills verified</span></div>
+      <div class="cert-skills">
+        <a class="skill-badge" href="https://www.credly.com/skills/application-layer-services" target="_blank" rel="noopener">application-layer-services</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/ipv4-addresses" target="_blank" rel="noopener">ipv4-addresses</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/network-media" target="_blank" rel="noopener">network-media</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/network-types" target="_blank" rel="noopener">network-types</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/protocols-standards" target="_blank" rel="noopener">protocols-standards</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/wireless-access" target="_blank" rel="noopener">wireless-access</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="cert-head"><span class="cert-title">Introduction to Cybersecurity</span><span class="cert-issuer">Cisco Networking Academy</span></div>
+      <div class="status-row"><span class="status-dot" style="background:var(--pulse-green);"></span><span class="status-label" style="color:var(--pulse-green);">Skills verified</span></div>
+      <div class="cert-skills">
+        <a class="skill-badge" href="https://www.credly.com/skills/cyber-best-practices" target="_blank" rel="noopener">cyber-best-practices</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/cybersecurity" target="_blank" rel="noopener">cybersecurity</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/network-vulnerabilities" target="_blank" rel="noopener">network-vulnerabilities</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/privacy-and-data-confidentiality" target="_blank" rel="noopener">privacy-and-data-confidentiality</a>
+        <a class="skill-badge" href="https://www.credly.com/skills/threat-detection" target="_blank" rel="noopener">threat-detection</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="cert-head"><span class="cert-title">Security, Compliance &amp; Identity Fundamentals</span><span class="cert-issuer">SC-900</span></div>
+      <div class="status-row"><span class="status-dot" style="background:var(--sky-blue);"></span><span class="status-label" style="color:var(--sky-blue);">Learning paths completed</span></div>
+      <div class="cert-skills">
+        <a class="skill-badge" href="https://learn.microsoft.com/pl-pl/training/paths/describe-concepts-of-security-compliance-identity/" target="_blank" rel="noopener">security-compliance-identity-concepts</a>
+        <a class="skill-badge" href="https://learn.microsoft.com/pl-pl/training/paths/describe-capabilities-of-microsoft-identity-access/" target="_blank" rel="noopener">intro-microsoft-entra</a>
+        <a class="skill-badge" href="https://learn.microsoft.com/pl-pl/training/paths/describe-capabilities-of-microsoft-security-solutions/" target="_blank" rel="noopener">intro-microsoft-security-solutions</a>
+        <a class="skill-badge" href="https://learn.microsoft.com/pl-pl/training/paths/describe-capabilities-of-microsoft-compliance-solutions/" target="_blank" rel="noopener">intro-microsoft-purview</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="cert-head"><span class="cert-title">Azure Fundamentals</span><span class="cert-issuer">AZ-900</span></div>
+      <div class="status-row"><span class="status-dot" style="background:var(--sky-blue);"></span><span class="status-label" style="color:var(--sky-blue);">Learning paths completed</span></div>
+      <div class="cert-skills">
+        <a class="skill-badge" href="https://learn.microsoft.com/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">describe-cloud-concepts</a>
+        <a class="skill-badge" href="https://learn.microsoft.com/training/paths/azure-fundamentals-describe-azure-architecture-services/" target="_blank" rel="noopener">azure-architecture-services</a>
+        <span class="skill-badge" style="color:var(--iron); cursor:default;">azure-management-governance</span>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="cert-head"><span class="cert-title">International Recognition — Silesian University of Technology</span></div>
+      <p class="award-note">Award title, year, and issuing body to be confirmed — placeholder pending exact details.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="trust-bar">
+    <div class="trust-bar-inner wrap reveal">
+      <span>MICROSOFT</span><span>CISCO</span><span>CREDLY</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-row">
+    <div class="footer-contact">
+      <span class="email">firaoldegefa01@gmail.com</span>
+      <span>+48 780 787 483</span>
+      <span>Łódź, Poland</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/firaol-degefa-979baa258/" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" id="print-btn">Save / Print as PDF</button>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Footer print button ---------- */
+  var printBtn = document.getElementById('print-btn');
+  if(printBtn) printBtn.addEventListener('click', function(){ window.print(); });
+
+  /* ---------- Nav background on scroll ---------- */
+  var nav = document.getElementById('site-nav');
+  function onScroll(){
+    if(nav) nav.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- Cube stage fade-in + scroll parallax ---------- */
+  var cubeStage = document.getElementById('cube-stage');
+  if(cubeStage){
+    requestAnimationFrame(function(){ cubeStage.classList.add('in-view'); });
+  }
+  if(cubeStage && !reduceMotion){
+    var ticking = false;
+    function updateParallax(){
+      var rect = cubeStage.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var progress = (vh - rect.top) / (vh + rect.height);
+      var offset = (progress - 0.5) * 36;
+      cubeStage.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ requestAnimationFrame(updateParallax); ticking = true; }
+    }, { passive:true });
+    updateParallax();
+  }
+
+  /* ---------- Scroll reveal (fade + slide) ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  /* ---------- 3D hero cube ---------- */
+  if(reduceMotion || typeof THREE === 'undefined') return;
+
+  var stage = document.querySelector('.cube-stage');
+  var canvas = document.getElementById('cube-canvas');
+  if(!stage || !canvas) return;
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha:true, antialias:true });
+  } catch(err){ return; }
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  camera.position.set(2.4, 1.5, 5.0);
+  camera.lookAt(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0x1a1a1a, 1));
+  var key = new THREE.DirectionalLight(0xffffff, 0.55);
+  key.position.set(3, 4, 5);
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0x9281f7, 0.15);
+  rim.position.set(-4, -1, -3);
+  scene.add(rim);
+
+  var geo = new THREE.BoxGeometry(2.3, 2.3, 2.3);
+  var mat = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.4, metalness: 0.2 });
+  var cube = new THREE.Mesh(geo, mat);
+  scene.add(cube);
+
+  var edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geo),
+    new THREE.LineBasicMaterial({ color: 0x35393c })
+  );
+  cube.add(edges);
+
+  function resize(){
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if(w === 0 || h === 0) return;
+    renderer.setSize(w, h, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', function(e){
+    mouseX = (e.clientX / window.innerWidth) - 0.5;
+    mouseY = (e.clientY / window.innerHeight) - 0.5;
+  });
+
+  var clock = new THREE.Clock();
+  function animate(){
+    var dt = Math.min(clock.getDelta(), 0.05);
+    cube.rotation.y += dt * 0.22;
+    cube.rotation.x = 0.5 + mouseY * 0.15;
+    cube.rotation.y += mouseX * 0.0008;
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
