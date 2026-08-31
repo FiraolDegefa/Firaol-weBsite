@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Firaol Girma Degefa — Cloud &amp; Identity Operations</title>
+<meta name="description" content="MSc Computer Science graduate specializing in identity &amp; access management, cloud administration on Azure/AWS, and Linux/networking fundamentals.">
+<meta property="og:title" content="Firaol Girma Degefa — Cloud &amp; Identity Operations">
+<meta property="og:description" content="MSc Computer Science graduate specializing in IAM, Azure/AWS administration, and networking fundamentals.">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%239281f7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,7 +63,7 @@
   .wrap{ max-width:1200px; margin:0 auto; padding:0 32px; }
   @media (max-width:760px){ .wrap{ padding:0 20px; } }
 
-  section{ padding:var(--sp-96) 0; border-top:1px solid var(--graphite); }
+  section{ padding:var(--sp-96) 0; border-top:1px solid var(--graphite); scroll-margin-top:88px; }
   section:first-of-type{ border-top:none; }
   @media (max-width:760px){ section{ padding:var(--sp-64) 0; } }
 
@@ -76,7 +83,8 @@
   }
   nav.scrolled{ background:rgba(0,0,0,0.85); backdrop-filter:blur(16px); border-bottom-color:var(--graphite); }
   .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1200px; margin:0 auto; }
-  .logo{ font-family:var(--font-mono); font-weight:500; font-size:14px; letter-spacing:0.02em; color:var(--white); }
+  .logo{ font-family:var(--font-mono); font-weight:500; font-size:14px; letter-spacing:0.02em; color:var(--white); transition:opacity .15s ease-out; }
+  .logo:hover{ opacity:0.75; }
   .logo .dot{ color:var(--iris); }
   .navlinks{ display:flex; gap:28px; list-style:none; }
   .navlinks a{ font-family:var(--font-body); font-size:14px; font-weight:400; color:var(--bone); transition:color .15s ease-out; }
@@ -93,14 +101,6 @@
   }
   .btn-ghost:hover{ border-color:var(--white); }
   .btn-ghost.small{ padding:8px 14px; font-size:13px; }
-
-  .link-chevron{
-    display:inline-flex; align-items:center; gap:6px; font-size:16px; color:var(--bone);
-    transition:color .15s ease-out;
-  }
-  .link-chevron:hover{ color:var(--white); }
-  .link-chevron svg{ width:14px; height:14px; transition:transform .15s ease-out; }
-  .link-chevron:hover svg{ transform:translateX(2px); }
 
   /* ---------------- TYPE ---------------- */
   h1,h2,h3{ color:var(--white); font-weight:500; }
@@ -242,8 +242,11 @@
   .footer-contact{ display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--font-mono); font-size:13px; color:var(--ash); }
   .footer-contact .email{ color:var(--iris); }
   .footer-links{ display:flex; gap:20px; font-size:14px; color:var(--ash); }
-  .footer-links a{ transition:color .15s ease-out; }
-  .footer-links a:hover{ color:var(--white); }
+  .footer-links a, .footer-links button{
+    transition:color .15s ease-out; background:none; border:none; padding:0;
+    font-family:var(--font-body); font-size:14px; color:var(--ash); cursor:pointer;
+  }
+  .footer-links a:hover, .footer-links button:hover{ color:var(--white); }
 
   @media (max-width:760px){ .navlinks{ display:none; } }
 </style>
@@ -252,7 +255,7 @@
 
 <nav id="site-nav">
   <div class="nav-inner">
-    <div class="logo">FIRAOL<span class="dot">.</span>DEGEFA</div>
+    <a class="logo" href="#">FIRAOL<span class="dot">.</span>DEGEFA</a>
     <ul class="navlinks">
       <li><a href="#summary">Summary</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -463,7 +466,7 @@
     </div>
     <div class="footer-links">
       <a href="https://www.linkedin.com/in/firaol-degefa-979baa258/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="javascript:window.print()">Save / Print as PDF</a>
+      <button type="button" id="print-btn">Save / Print as PDF</button>
     </div>
   </div>
 </footer>
@@ -472,6 +475,10 @@
 <script>
 (function(){
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Footer print button ---------- */
+  var printBtn = document.getElementById('print-btn');
+  if(printBtn) printBtn.addEventListener('click', function(){ window.print(); });
 
   /* ---------- Nav background on scroll ---------- */
   var nav = document.getElementById('site-nav');
